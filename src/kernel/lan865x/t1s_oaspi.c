@@ -366,6 +366,7 @@ static const struct {
     {0x00010014, "TTSCCH"},     {0x00010015, "TTSCCL"},    {0x00010027, "PPS_SSEC"},   {0x00010028, "PPS_SNS"},
     {0x00010029, "PPS_PERIOD"}, {0x0001002A, "PPS_WIDTH"}, {0x0004CA00, "MIDVER"},     {0x0004CA01, "PLCA_CTRL0"},
     {0x0004CA02, "PLCA_CTRL1"}, {0x0004CA03, "PLCA_STS"},  {0x0004CA04, "PLCA_TOTMR"}, {0x0004CA05, "PLCA_BURST"},
+    {T1S_MMS15_VS_SPISTS, "VS_SPISTS"}, /* read only; reading does not clear it */
 };
 
 ssize_t t1s_oaspi_regdump(struct lan865x_priv* priv, char* buf) {
