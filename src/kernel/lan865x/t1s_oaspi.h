@@ -42,6 +42,7 @@ struct spi_device;
 #define T1S_MMS1_TS_CFG 0x00010016 /* .7 FTSE .6 FTSS (t1s_ptp.c) */
 
 #define T1S_DEF_SPI_HZ 12500000u
+#define T1S_CS_SETUP_NS 20u /* datasheet 5 tCSS min: CSn low to first SCK rise */
 #define T1S_DEF_NODE_ID 1u
 
 int t1s_oaspi_probe_cfg(struct lan865x_priv* priv, struct spi_device* spi);
