@@ -41,6 +41,17 @@ struct spi_device;
 #define T1S_MAC_RXCFG_RXFCSP BIT(0)
 #define T1S_MMS1_TS_CFG 0x00010016 /* .7 FTSE .6 FTSS (t1s_ptp.c) */
 
+/* MMS15 = SPI vendor registers (TC6 v1.1 9.1 Table 6: MMS 10..15 vendor
+ * specific; tsnlab/t1s #490).  A chip without it reads 0.
+ */
+#define T1S_MMS15_VS_SPISTS 0x000F0000 /* W1C, reset 0 */
+/* .0 XRMISS, sticky, write 1 to clear: a direct-window read (MMS 1..4,
+ * MMS 0 0xFF00.., MMS 0 MAC aliases) left before the MAC / PHY value reached
+ * the SPI side and returned 0; with CONFIG0.PROTE 1 that word also went out
+ * with a wrong complement.  Does not happen in the documented SCK range.
+ */
+#define T1S_VS_SPISTS_XRMISS BIT(0)
+
 #define T1S_DEF_SPI_HZ 12500000u
 #define T1S_DEF_NODE_ID 1u
 

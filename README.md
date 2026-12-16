@@ -208,6 +208,14 @@ its last chunk is in, as TC6 7.5.1 / 7.5.2 expect.
 - The transmit credits cannot show a frame that is still inside the MAC-PHY (t1s-oaspi returns them as soon as the frame is
   in its MAC transmit buffer), so the driver does not detect that case on its own.
 
+### SPI vendor status (t1s-oaspi)
+
+- `VS_SPISTS` (MMS 15 0x0000, write 1 to clear) bit 0 `XRMISS` is set when a register read through a direct window (MMS 1..4,
+  MMS 0 0xFF00.., MMS 0 MAC aliases) returned 0 because the value had not reached the SPI side yet. With `CONFIG0.PROTE` 1 that
+  read also came back with a wrong complement. It does not happen within the documented SPI clock range; if it reads 1, a register
+  value the driver read may be wrong - check the SPI clock. Shown in the `regdump` sysfs file (reading does not clear it). A chip without this
+  register reads 0.
+
 # 5. Clean
 
 ```bash
