@@ -185,6 +185,10 @@ int t1s_oaspi_probe_cfg(struct lan865x_priv* priv, struct spi_device* spi) {
     if (!spi->cs_setup.value) {
         spi->cs_setup.value = T1S_CS_SETUP_NS;
         spi->cs_setup.unit = SPI_DELAY_UNIT_NSECS;
+    } else if (spi->cs_setup.unit == SPI_DELAY_UNIT_NSECS && spi->cs_setup.value < T1S_CS_SETUP_NS) {
+        /* the device tree value is used as given; only say it is short */
+        dev_warn(&spi->dev, "t1s-oaspi: spi-cs-setup-delay-ns %u is below the T1S chip tCSS minimum %u ns (datasheet 5)\n",
+                 spi->cs_setup.value, T1S_CS_SETUP_NS);
     }
 
     dev_info(&spi->dev, "t1s-oaspi: SPI mode 0, %u Hz, CS setup %u %s, PLCA node id %u (DT)\n", hz, spi->cs_setup.value,
