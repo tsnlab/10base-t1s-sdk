@@ -171,6 +171,17 @@ $ sudo i2cget -y 1 0x43 0x0f
 12.5 MHz is enough for the 10 Mb/s line: with 64-byte chunks the SPI carries 12.5 MHz x 64 / 68 = 11.8 Mb/s of frame data in each
 direction (full duplex SPI), more than the 10 Mb/s of the line. 25 MHz gives more margin for control traffic and timestamps.
 
+### SPI timing (t1s-oaspi)
+
+| Requirement | Value | Where it is set |
+|---|---|---|
+| SPI mode | 0 (CPOL 0, CPHA 0) | driver |
+| CSn low to first SCK rising edge (tCSS) | **at least 20 ns** | `spi-cs-setup-delay-ns` in the device tree node, else the driver sets 20 ns (`spi->cs_setup`) |
+
+The T1S chip timing is closed for this setup time (tsnlab/t1s #629); a host that starts SCK sooner after CSn falls is outside it.
+The Linux SPI core applies the delay after it drives CSn low (GPIO chip select) or passes it to a controller that times CSn
+itself. Check it on a new host or controller with a scope: CSn falling edge to the first SCK rising edge.
+
 ### Transmit FCS check (t1s-oaspi)
 
 With `CONFIG0.TXFCSVE` (OPEN Alliance TC6 v1.1) the host appends the FCS to every transmitted frame and the MAC-PHY checks it, so a

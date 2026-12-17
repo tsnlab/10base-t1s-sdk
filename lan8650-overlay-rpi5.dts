@@ -14,6 +14,10 @@
             lan8650: ethernet@0 {
                 compatible = "microchip,lan8651", "microchip,lan8650";
                 reg = <0>;  /* CE0 */
+                /* TSN Lab T1S chip (compatible = "tsnlab,t1s-oaspi"): CSn low to first SCK rise
+                 * at least 20 ns (tCSS). The driver sets 20 ns when this is absent.
+                 * spi-cs-setup-delay-ns = <20>;
+                 */
 
                 lan8651irq-gpios = <&gpio 23 1>; /* GPIO_ACTIVE_LOW */
                 fxl6408irq-gpios = <&gpio 24 1>; /* GPIO_ACTIVE_LOW */

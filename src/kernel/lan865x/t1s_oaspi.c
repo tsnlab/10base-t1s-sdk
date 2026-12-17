@@ -177,7 +177,19 @@ int t1s_oaspi_probe_cfg(struct lan865x_priv* priv, struct spi_device* spi) {
     spi->bits_per_word = 8;
     spi->max_speed_hz = hz;
 
-    dev_info(&spi->dev, "t1s-oaspi: SPI mode 0, %u Hz, PLCA node id %u (DT)\n", hz, priv->node_id);
+    /* T1S chip datasheet 5: CSn low to the first SCK rising edge (tCSS) at
+     * least 20 ns.  The device tree spi-cs-setup-delay-ns wins; without it
+     * the SPI core (spi_set_cs()) waits T1S_CS_SETUP_NS after it asserts
+     * CSn, or hands it to a controller with its own set_cs_timing().
+     */
+    if (!spi->cs_setup.value) {
+        spi->cs_setup.value = T1S_CS_SETUP_NS;
+        spi->cs_setup.unit = SPI_DELAY_UNIT_NSECS;
+    }
+
+    dev_info(&spi->dev, "t1s-oaspi: SPI mode 0, %u Hz, CS setup %u %s, PLCA node id %u (DT)\n", hz, spi->cs_setup.value,
+             spi->cs_setup.unit == SPI_DELAY_UNIT_NSECS ? "ns" : (spi->cs_setup.unit == SPI_DELAY_UNIT_USECS ? "us" : "units"),
+             priv->node_id);
     return 0;
 }
 
