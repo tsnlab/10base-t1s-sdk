@@ -176,7 +176,7 @@ direction (full duplex SPI), more than the 10 Mb/s of the line. 25 MHz gives mor
 | Requirement | Value | Where it is set |
 |---|---|---|
 | SPI mode | 0 (CPOL 0, CPHA 0) | driver |
-| CSn low to first SCK rising edge (tCSS) | **at least 20 ns** | `spi-cs-setup-delay-ns` in the device tree node, else the driver sets 20 ns (`spi->cs_setup`) |
+| CSn low to first SCK rising edge (tCSS) | **at least 20 ns** | `spi-cs-setup-delay-ns` in the device tree node, else the driver sets 20 ns (`spi->cs_setup`). A device tree value below 20 ns is used as given, with a warning in the kernel log |
 
 The T1S chip timing is closed for this setup time (tsnlab/t1s #629); a host that starts SCK sooner after CSn falls is outside it.
 The Linux SPI core applies the delay after it drives CSn low (GPIO chip select) or passes it to a controller that times CSn
